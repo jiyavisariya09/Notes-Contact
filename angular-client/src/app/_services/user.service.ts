@@ -26,4 +26,27 @@ export class UserService {
     });
     return this.http.get("http://localhost:3000/users/profile", {headers: headers});
   }
+
+  updateProfile(data: { name: string; email: string; currentPassword?: string; newPassword?: string; isPublic?: boolean }): Observable<any> {
+    this.authService.loadToken();
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': this.authService.authToken
+    });
+    return this.http.put('http://localhost:3000/users/profile', data, { headers });
+  }
+
+  getPublicProfiles(): Observable<any> {
+    this.authService.loadToken();
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': this.authService.authToken
+    });
+    return this.http.get('http://localhost:3000/users/public', { headers });
+  }
+
+  verifyEmail(username: string, token: string): Observable<any> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post('http://localhost:3000/users/verify-email', { username, token }, { headers });
+  }
 }

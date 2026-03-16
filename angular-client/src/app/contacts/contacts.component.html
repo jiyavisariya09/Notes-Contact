@@ -1,0 +1,78 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Contacts</h1>
+    <p>Manage the people you can send notes to</p>
+  </div>
+
+  <!-- Search / Add -->
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-body">
+      <div class="form-group" style="margin-bottom:8px">
+        <label class="form-label">Add a contact by username or email</label>
+        <input class="form-control" type="text" placeholder="Search users..." [(ngModel)]="searchQuery" (input)="onSearchInput()" />
+      </div>
+      <div class="search-results" *ngIf="searchResults.length > 0">
+        <div class="search-result-item" *ngFor="let user of searchResults" (click)="addContact(user, addNickname)">
+          <div class="item-main">{{ user.name }}</div>
+          <div class="item-sub">&#64;{{ user.username }} &middot; {{ user.email }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Contacts -->
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-header-bar">
+      <h2>Your Contacts</h2>
+      <span style="font-size:13px;color:var(--text-muted)">{{ total }} total</span>
+    </div>
+    <ul class="data-list" *ngIf="contacts.length > 0">
+      <li *ngFor="let contact of contacts">
+        <div>
+          <div class="item-main">{{ contact.contactUser?.name }}</div>
+          <div class="item-sub">
+            &#64;{{ contact.contactUser?.username }}
+            <span *ngIf="contact.nickname"> &middot; "{{ contact.nickname }}"</span>
+          </div>
+          <div class="inline-edit" *ngIf="editingId === contact._id" style="margin-top:8px">
+            <input class="form-control" type="text" placeholder="Nickname (optional)" [(ngModel)]="editNickname" />
+            <button class="btn btn-primary btn-sm" (click)="saveEdit(contact)">Save</button>
+            <button class="btn btn-outline btn-sm" (click)="cancelEdit()">Cancel</button>
+          </div>
+        </div>
+        <div class="item-actions" *ngIf="editingId !== contact._id">
+          <button class="btn btn-outline btn-sm" (click)="startEdit(contact)">Edit</button>
+          <button class="btn btn-danger btn-sm" (click)="deleteContact(contact._id)">Remove</button>
+        </div>
+      </li>
+    </ul>
+    <div class="empty-state" *ngIf="contacts.length === 0">No contacts yet. Search for users above to add them.</div>
+
+    <!-- Pagination -->
+    <div *ngIf="pages > 1" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-top:1px solid var(--border)">
+      <button class="btn btn-outline btn-sm" [disabled]="page === 1" (click)="goToPage(page - 1)">&#8592; Prev</button>
+      <span style="font-size:13px;color:var(--text-muted)">Page {{ page }} of {{ pages }}</span>
+      <button class="btn btn-outline btn-sm" [disabled]="page === pages" (click)="goToPage(page + 1)">Next &#8594;</button>
+    </div>
+  </div>
+
+  <!-- Public Profiles -->
+  <div class="card" *ngIf="publicUsers.length > 0">
+    <div class="card-header-bar">
+      <h2>Public Profiles</h2>
+      <span style="font-size:13px;color:var(--text-muted)">{{ publicUsers.length }} users</span>
+    </div>
+    <ul class="data-list">
+      <li *ngFor="let user of publicUsers">
+        <div>
+          <div class="item-main">{{ user.name }}</div>
+          <div class="item-sub">&#64;{{ user.username }} &middot; {{ user.email }}</div>
+        </div>
+        <div class="item-actions">
+          <button class="btn btn-primary btn-sm" *ngIf="!isAlreadyContact(user._id)" (click)="addContact(user)">+ Add</button>
+          <span *ngIf="isAlreadyContact(user._id)" style="font-size:12px;color:var(--accent);font-weight:500">&#10003; Added</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>

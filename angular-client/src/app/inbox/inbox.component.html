@@ -1,0 +1,97 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Inbox
+      <span class="badge" *ngIf="unreadCount > 0" style="margin-left:10px;font-size:13px">{{ unreadCount }} unread</span>
+    </h1>
+    <p>Notes received from your contacts</p>
+  </div>
+
+  <!-- Filter & Sort bar -->
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-body" style="padding:14px 20px">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
+        <div>
+          <label class="form-label" style="margin-bottom:4px">From date</label>
+          <input class="form-control" type="date" [(ngModel)]="filterFrom" style="width:150px" />
+        </div>
+        <div>
+          <label class="form-label" style="margin-bottom:4px">To date</label>
+          <input class="form-control" type="date" [(ngModel)]="filterTo" style="width:150px" />
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-end">
+          <button class="btn btn-primary btn-sm" (click)="applyFilter()">Apply Filter</button>
+          <button class="btn btn-outline btn-sm" *ngIf="hasFilter" (click)="clearFilter()">Clear Filter</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-end;margin-left:auto">
+          <span style="font-size:12px;color:var(--text-muted);align-self:center">Sort:</span>
+          <button class="btn btn-sm" [class.btn-primary]="sortField==='date'" [class.btn-outline]="sortField!=='date'"
+            (click)="toggleSort('date')">
+            Date {{ sortField==='date' ? (sortDir==='asc' ? '↑' : '↓') : '' }}
+          </button>
+          <button class="btn btn-sm" [class.btn-primary]="sortField==='name'" [class.btn-outline]="sortField!=='name'"
+            (click)="toggleSort('name')">
+            Sender {{ sortField==='name' ? (sortDir==='asc' ? '↑' : '↓') : '' }}
+          </button>
+          <button class="btn btn-sm" [class.btn-primary]="sortField==='email'" [class.btn-outline]="sortField!=='email'"
+            (click)="toggleSort('email')">
+            Email {{ sortField==='email' ? (sortDir==='asc' ? '↑' : '↓') : '' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <ul class="data-list" *ngIf="notes.length > 0">
+      <li *ngFor="let note of notes">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0">
+          <span class="unread-dot" *ngIf="!note.read"></span>
+          <div style="min-width:0">
+            <div class="item-main" style="cursor:pointer" (click)="openNote(note)">{{ note.title }}</div>
+            <div class="item-sub">
+              from {{ note.sender?.name || note.sender?.username }}
+              <span *ngIf="note.sender?.email"> &middot; {{ note.sender.email }}</span>
+              &middot; {{ note.sentAt | date:'MMM d, y, h:mm a' }}
+            </div>
+          </div>
+        </div>
+        <div class="item-actions">
+          <button class="btn btn-outline btn-sm" (click)="openNote(note)">View</button>
+          <button class="btn btn-danger btn-sm" (click)="deleteNote(note._id)">Delete</button>
+        </div>
+      </li>
+    </ul>
+    <div class="empty-state" *ngIf="notes.length === 0">
+      {{ hasFilter ? 'No notes match the current filters' : 'Your inbox is empty' }}
+    </div>
+
+    <!-- Pagination -->
+    <div *ngIf="pages > 1" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-top:1px solid var(--border)">
+      <button class="btn btn-outline btn-sm" [disabled]="page === 1" (click)="goToPage(page - 1)">&#8592; Prev</button>
+      <span style="font-size:13px;color:var(--text-muted)">Page {{ page }} of {{ pages }}</span>
+      <button class="btn btn-outline btn-sm" [disabled]="page === pages" (click)="goToPage(page + 1)">Next &#8594;</button>
+    </div>
+  </div>
+</div>
+
+<!-- View Note Modal -->
+<div class="modal-overlay" *ngIf="viewNote" (click)="closeNote()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>{{ viewNote.title }}</h3>
+      <button class="modal-close" (click)="closeNote()">&#x2715;</button>
+    </div>
+    <div class="modal-body">
+      <div class="note-meta" style="margin-bottom:16px">
+        From <strong>{{ viewNote.sender?.name || viewNote.sender?.username }}</strong>
+        <span *ngIf="viewNote.sender?.email"> &middot; {{ viewNote.sender.email }}</span>
+        <br />{{ viewNote.sentAt | date:'MMMM d, y, h:mm a' }}
+      </div>
+      <div class="note-body">{{ viewNote.body }}</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger btn-sm" (click)="deleteNote(viewNote._id)">Delete</button>
+      <button class="btn btn-outline btn-sm" (click)="closeNote()">Close</button>
+    </div>
+  </div>
+</div>

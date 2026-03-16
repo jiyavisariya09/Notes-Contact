@@ -1,8 +1,45 @@
-<div class="container text-center p-3 my-3">
-    <div class="row">
-        <div class="col">
-            <h2 class="page-header">Dashboard</h2>
-            <p>Wellcome to your dashboard</p>
-        </div>
+<div class="page">
+  <div class="page-header">
+    <h1>Welcome back, {{ userName }}</h1>
+    <p>Here's what's happening in your workspace</p>
+  </div>
+
+  <div class="dash-grid">
+    <div class="dash-card">
+      <div class="label">Unread</div>
+      <div class="value accent">{{ unreadCount }}</div>
     </div>
+    <div class="dash-card">
+      <div class="label">Inbox</div>
+      <div class="value">{{ inboxCount }}</div>
+    </div>
+    <div class="dash-card">
+      <div class="label">Sent</div>
+      <div class="value">{{ sentCount }}</div>
+    </div>
+    <div class="dash-card">
+      <div class="label">Contacts</div>
+      <div class="value">{{ contactCount }}</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header-bar">
+      <h2>Recent Inbox</h2>
+      <a routerLink="/inbox" class="btn btn-outline btn-sm">View all</a>
+    </div>
+    <ul class="data-list" *ngIf="recentNotes.length > 0">
+      <li *ngFor="let note of recentNotes">
+        <div style="display:flex;align-items:center;min-width:0">
+          <span class="unread-dot" *ngIf="!note.read"></span>
+          <div>
+            <div class="item-main">{{ note.title }}</div>
+            <div class="item-sub">from {{ note.sender?.name || note.sender?.username }} &middot; {{ note.sentAt | date:'MMM d, y' }}</div>
+          </div>
+        </div>
+        <a routerLink="/inbox" class="btn btn-outline btn-sm">Open</a>
+      </li>
+    </ul>
+    <div class="empty-state" *ngIf="recentNotes.length === 0">No notes received yet</div>
+  </div>
 </div>

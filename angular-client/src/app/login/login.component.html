@@ -1,24 +1,32 @@
-<div class="container p-3 my-3">
-    <div class="row">
-        <div class="col">
-            <h2>Login</h2>
-            <form (ngSubmit)="onLoginSubmit()" #loginForm="ngForm">
-                <div class="form-group">
-                  <label for="username">Username:</label>
-                  <input type="text" class="form-control" placeholder="Enter your username" id="username" required [(ngModel)]="loginData.username" name="username" #lusername="ngModel">
-                  <div *ngIf="lusername.invalid && (lusername.dirty || lusername.touched)" class="alert alert-danger">
-                    <div *ngIf="lusername.errors.required">Username is required.</div>
-                  </div>
-                </div>
-                <div class="form-group">
-                    <label for="password">Password:</label>
-                    <input type="password" class="form-control" placeholder="Enter your password" id="password" required [(ngModel)]="loginData.password" name="password" #lpassword="ngModel">
-                    <div *ngIf="lpassword.invalid && (lpassword.dirty || lpassword.touched)" class="alert alert-danger">
-                        <div *ngIf="lpassword.errors.required">Password is required.</div>
-                    </div>
-                </div>
-                <button type="submit" class="btn btn-primary" [disabled]="!loginForm.form.valid">Login</button>
-              </form>
+<div class="page" style="max-width:400px;margin-top:60px">
+  <div style="margin-bottom:20px">
+    <a routerLink="/" style="font-size:13px;color:var(--text-muted);text-decoration:none;display:inline-flex;align-items:center;gap:4px">&larr; Back to home</a>
+  </div>
+  <div class="page-header">
+    <h1>Sign in</h1>
+    <p>Welcome back to NoteSpace</p>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <form (ngSubmit)="onLoginSubmit()" #loginForm="ngForm">
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input class="form-control" type="text" placeholder="Your username" required [(ngModel)]="loginData.username" name="username" #lusername="ngModel" />
+          <div class="alert alert-danger" style="margin-top:6px;margin-bottom:0" *ngIf="lusername.invalid && lusername.touched">Username is required.</div>
         </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-control" type="password" placeholder="Your password" required [(ngModel)]="loginData.password" name="password" #lpassword="ngModel" />
+          <div class="alert alert-danger" style="margin-top:6px;margin-bottom:0" *ngIf="lpassword.invalid && lpassword.touched">Password is required.</div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%" [disabled]="!loginForm.form.valid">Sign in</button>
+      </form>
+      <p style="text-align:center;margin-top:12px;font-size:13px;color:var(--text-muted)">
+        <a routerLink="/forgot-password" style="color:var(--text-muted)">Forgot password?</a>
+      </p>
+      <p style="text-align:center;margin-top:8px;font-size:13px;color:var(--text-muted)">
+        No account? <a routerLink="/register" style="color:var(--accent)">Register</a>
+      </p>
     </div>
+  </div>
 </div>

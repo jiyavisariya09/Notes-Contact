@@ -1,11 +1,86 @@
-<div class="container p-3 my-3">
-    <div class="row">
-        <div class="mx-auto" *ngIf="user" >
-            <h2 class="page-header">{{user.name}}</h2>
-            <ul class="list-group">
-                <li class="list-group-item">Username: {{user.username}}</li>
-                <li class="list-group-item">Email: {{user.email}}</li>
-            </ul>
+<div class="page" style="max-width:480px">
+  <div class="page-header">
+    <h1>Profile</h1>
+    <p>Your account details</p>
+  </div>
+
+  <div class="card" *ngIf="user">
+
+    <!-- View mode -->
+    <div *ngIf="!editing">
+      <div class="card-body">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <div style="font-size:15px;font-weight:500">{{ user.name || '—' }}</div>
         </div>
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <div style="font-size:14px">&#64;{{ user.username }}</div>
+        </div>
+        <div class="form-group" style="margin-bottom:20px">
+          <label class="form-label">Email</label>
+          <div style="font-size:14px">{{ user.email }}</div>
+        </div>
+        <div class="form-group" style="margin-bottom:20px">
+          <label class="form-label">Profile Visibility</label>
+          <div style="font-size:14px">
+            <span *ngIf="user.isPublic" style="color:var(--accent);font-weight:500">&#x1F310; Public</span>
+            <span *ngIf="!user.isPublic" style="color:var(--text-muted)">&#x1F512; Private</span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm" (click)="startEdit()">Edit Profile</button>
+      </div>
     </div>
+
+    <!-- Edit mode -->
+    <div *ngIf="editing">
+      <div class="card-body">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input class="form-control" type="text" [(ngModel)]="editName" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <div style="font-size:14px;padding:9px 0;color:var(--text-muted)">&#64;{{ user.username }} <span style="font-size:12px">(cannot be changed)</span></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-control" type="email" [(ngModel)]="editEmail" placeholder="Your email" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Profile Visibility</label>
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px">
+            <input type="checkbox" [(ngModel)]="editIsPublic" name="isPublic" style="width:16px;height:16px;accent-color:var(--accent)" />
+            Make my profile public
+            <span style="font-size:12px;color:var(--text-muted)">(visible to all users on their Contacts page)</span>
+          </label>
+        </div>
+
+        <div style="border-top:1px solid var(--border);margin:20px 0 16px"></div>
+        <p style="font-size:13px;font-weight:500;margin-bottom:12px">Change Password <span style="font-weight:400;color:var(--text-muted)">(leave blank to keep current)</span></p>
+
+        <div class="form-group">
+          <label class="form-label">Current Password</label>
+          <input class="form-control" type="password" [(ngModel)]="currentPassword" placeholder="Required to change password" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">New Password</label>
+          <input class="form-control" type="password" [(ngModel)]="newPassword" placeholder="Min 6 characters" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirm New Password</label>
+          <input class="form-control" type="password" [(ngModel)]="confirmPassword" placeholder="Repeat new password" />
+        </div>
+        <div class="alert alert-danger" *ngIf="pwError" style="margin-bottom:16px">{{ pwError }}</div>
+
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-primary btn-sm" (click)="saveProfile()" [disabled]="saving">
+            {{ saving ? 'Saving...' : 'Save Changes' }}
+          </button>
+          <button class="btn btn-outline btn-sm" (click)="cancelEdit()" [disabled]="saving">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
 </div>

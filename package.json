@@ -1,0 +1,11 @@
+{
+  "name": "notes-and-contacts",
+  "version": "1.0.0",
+  "description": "Notes & Contacts - MEAN stack app by Jiya Visariya",
+  "author": "Jiya Visariya <jiyavisariya09>",
+  "private": true,
+  "scripts": {
+    "dev": "start cmd /k \"cd express-server && npm start\" && start cmd /k \"cd angular-client && set NODE_OPTIONS=--openssl-legacy-provider && npm start\"",
+    "install:all": "cd express-server && npm install && cd ../angular-client && npm install"
+  }
+}

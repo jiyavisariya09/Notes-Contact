@@ -1,5 +1,12 @@
-<app-header></app-header>
-<app-navbar></app-navbar>
-<flash-messages></flash-messages>
-<router-outlet></router-outlet>
-<app-footer></app-footer>
+<div class="app-shell">
+  <app-navbar></app-navbar>
+  <div style="max-width:860px;margin:0 auto;padding:0 20px" *ngIf="flashMessage">
+    <div class="alert" [ngClass]="flashMessage.cssClass" style="margin-top:12px">
+      {{ flashMessage.text }}
+    </div>
+  </div>
+  <main class="app-main">
+    <router-outlet></router-outlet>
+  </main>
+  <app-footer></app-footer>
+</div>

@@ -1,26 +1,37 @@
-<div class="container text-center p-3 my-3">
-    <div class="row">
-        <div class="col border p-3 my-3">
-            <h1>MEAN Authentication App</h1>
-            <p class="lead">Welcome to this custom MEAN authentication application built from scratch.</p>
-            <div class="container">
-                <a class="btn btn-primary m-1" role="button" [routerLink]="['/register']">Register</a>
-                <a class="btn btn-primary m-1" role="button" [routerLink]="['/login']">Login</a>
-            </div>
-        </div>
+<div style="min-height:calc(100vh - 120px);display:flex;align-items:center;justify-content:center;padding:40px 20px">
+  <div style="max-width:520px;width:100%;text-align:center">
+
+    <div style="display:inline-block;background:var(--accent-light);color:var(--accent);font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:24px">
+      MEAN Stack App
     </div>
-    <div class="row">
-        <div class="col">
-            <h3>Express Backend</h3>
-            <p>A rock solid node.js/Express server using MongoDB/Mongoose to organize models and query the database.</p>
-        </div>
-        <div class="col">
-            <h3>Angular Frontend</h3>
-            <p>Angular-CLI to generate components, services and more. Local development server and easy compilation.</p>
-        </div>
-        <div class="col">
-            <h3>JWT Authentication</h3>
-            <p>Full featured authentication using JSON web tokens. Login and store user data.</p>
-        </div>
+
+    <h1 style="font-size:32px;font-weight:600;color:var(--text);line-height:1.25;margin-bottom:14px">
+      Notes &amp; Contacts
+    </h1>
+
+    <p style="color:var(--text-muted);font-size:15px;line-height:1.7;margin-bottom:36px;max-width:400px;margin-left:auto;margin-right:auto">
+      A private space to manage your contacts and exchange notes — secure, simple, and fast.
+    </p>
+
+    <div style="display:flex;gap:12px;justify-content:center;margin-bottom:48px">
+      <a routerLink="/register" class="btn btn-primary" style="padding:10px 24px;font-size:14px">Get started</a>
+      <a routerLink="/login" class="btn btn-outline" style="padding:10px 24px;font-size:14px">Sign in</a>
     </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:left">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px">
+        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px">Contacts</div>
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.5">Add people by username or email and organise them with nicknames</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px">
+        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px">Notes</div>
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.5">Send private notes up to 5000 characters to anyone in your contacts</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px">
+        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px">Inbox</div>
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.5">Read received notes, track unread count, filter and sort by date or sender</div>
+      </div>
+    </div>
+
+  </div>
 </div>

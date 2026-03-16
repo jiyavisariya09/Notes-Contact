@@ -1,42 +1,72 @@
-<div class="container p-3 my-3">
-    <div class="row">
-        <div class="col">
-            <h2>Register</h2>
-            <form (ngSubmit)="onRegisterSubmit(); registerForm.reset();" #registerForm="ngForm">
-                <div class="form-group">
-                  <label for="name">Name:</label>
-                  <input type="text" class="form-control" placeholder="Enter your name" id="name" required minlength="8" [(ngModel)]="model.name" name="name" #name="ngModel">
-                  <div *ngIf="name.invalid && (name.dirty || name.touched)" class="alert alert-danger">
-                    <div *ngIf="name.errors.required">Name is required.</div>
-                    <div *ngIf="name.errors.minlength">Name must be at least 8 characters long.</div>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label for="username">Username:</label>
-                  <input type="text" class="form-control" placeholder="Enter your username" id="username" required minlength="8" [(ngModel)]="model.username" name="username" #username="ngModel">
-                  <div *ngIf="username.invalid && (username.dirty || username.touched)" class="alert alert-danger">
-                    <div *ngIf="username.errors.required">Username is required.</div>
-                    <div *ngIf="username.errors.minlength">Username must be at least 8 characters long.</div>
-                  </div>
-                </div>
-                <div class="form-group">
-                    <label for="email">Email:</label>
-                    <input type="email" class="form-control" placeholder="Enter your email address" id="email" required email [(ngModel)]="model.email" name="email" #email="ngModel">
-                    <div *ngIf="email.invalid && (email.dirty || email.touched)" class="alert alert-danger">
-                      <div *ngIf="email.errors.required">Email address is required.</div>
-                      <div *ngIf="email.errors.email">It is not a valid email address format.</div>
-                    </div>
-                  </div>
-                <div class="form-group">
-                    <label for="password">Password:</label>
-                    <input type="password" class="form-control" placeholder="Enter your password" id="password" required pattern="(?=^.{8,}$)((?=.*\d)|(?=.*\W+))(?![.\n])(?=.*[A-Z])(?=.*[a-z]).*$" [(ngModel)]="model.password" name="password" #password="ngModel">
-                    <div *ngIf="password.invalid && (password.dirty || password.touched)" class="alert alert-danger">
-                      <div *ngIf="password.errors.required">Password is required.</div>
-                      <div *ngIf="password.errors.pattern">Password shall contain an uppercase, a lowercase and one numerical or special characters. Length must be minimum 8 characters.</div>
-                    </div>
-                </div>
-                <button type="submit" class="btn btn-primary" [disabled]="!registerForm.form.valid">Submit</button>
-              </form>
+<div class="page" style="max-width:400px;margin-top:60px">
+  <div style="margin-bottom:20px">
+    <a routerLink="/" style="font-size:13px;color:var(--text-muted);text-decoration:none;display:inline-flex;align-items:center;gap:4px">&larr; Back to home</a>
+  </div>
+  <div class="page-header">
+    <h1>Create account</h1>
+    <p *ngIf="step === 'details'">Join Notes &amp; Contacts</p>
+    <p *ngIf="step === 'verify'">Check your email</p>
+  </div>
+  <div class="card">
+    <div class="card-body">
+
+      <div class="alert" [ngClass]="msgClass" *ngIf="msg">{{ msg }}</div>
+
+      <!-- Step 1: Account details -->
+      <form *ngIf="step === 'details'" (ngSubmit)="onRegisterSubmit()" #registerForm="ngForm">
+        <div class="form-group">
+          <label class="form-label">Full name</label>
+          <input class="form-control" type="text" placeholder="Your name" required minlength="2"
+            [(ngModel)]="model.name" name="name" #rname="ngModel" />
+          <div class="alert alert-danger" style="margin-top:6px;margin-bottom:0"
+            *ngIf="rname.invalid && rname.touched">Name is required (min 2 chars).</div>
         </div>
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input class="form-control" type="text" placeholder="Choose a username" required minlength="3"
+            [(ngModel)]="model.username" name="username" #rusername="ngModel" />
+          <div class="alert alert-danger" style="margin-top:6px;margin-bottom:0"
+            *ngIf="rusername.invalid && rusername.touched">Username required (min 3 chars).</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-control" type="email" placeholder="Your email" required email
+            [(ngModel)]="model.email" name="email" #remail="ngModel" />
+          <div class="alert alert-danger" style="margin-top:6px;margin-bottom:0"
+            *ngIf="remail.invalid && remail.touched">Valid email is required.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-control" type="password" placeholder="Min 8 characters" required minlength="8"
+            [(ngModel)]="model.password" name="password" #rpassword="ngModel" />
+          <div class="alert alert-danger" style="margin-top:6px;margin-bottom:0"
+            *ngIf="rpassword.invalid && rpassword.touched">Password required (min 8 chars).</div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%"
+          [disabled]="!registerForm.form.valid || loading">
+          {{ loading ? 'Creating account...' : 'Continue' }}
+        </button>
+      </form>
+
+      <!-- Step 2: Email verification -->
+      <form *ngIf="step === 'verify'" (ngSubmit)="onVerifySubmit()" #verifyForm="ngForm">
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:20px;line-height:1.6">
+          A verification token has been sent to <strong>{{ model.email }}</strong>. Paste it below to activate your account.
+        </p>
+        <div class="form-group">
+          <label class="form-label">Verification Token</label>
+          <input class="form-control" type="text" placeholder="Paste token from email" required
+            [(ngModel)]="verifyToken" name="verifyToken" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%"
+          [disabled]="!verifyForm.form.valid || loading">
+          {{ loading ? 'Verifying...' : 'Verify & Go to Dashboard' }}
+        </button>
+      </form>
+
+      <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted)">
+        Already have an account? <a routerLink="/login" style="color:var(--accent)">Sign in</a>
+      </p>
     </div>
+  </div>
 </div>

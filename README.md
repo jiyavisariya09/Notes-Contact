@@ -1,111 +1,131 @@
-# MEANAuth - Login App
-## Table of Content
-1. [Introduction](#introduction)
-2. [Used versions](#used-versions)
-3. [Used tools](#used-tools)
-4. [Used packages](#used-packages)
-5. [How to run the API](#how-to-run-the-api)\
-	5.1. [Build and run with Docker](#build-and-run-with-docker)\
-	5.2. [Build and run with SDK](#build-and-run-with-sdk)\
-	5.3. [Test and stop](#test-and-stop)
-6. [Limitations](#limitations)\
-    6.1. [Exception/error handling](#exception-error-handling)
-7. [Some further development possibilities](#some-further-development-possibilities)
-8. [Resources](#resources)
+# Notes & Contacts — MEAN Stack App
 
-## 1. Introduction <a name="introduction"></a>
-This is a basic MEAN stack (MongoDB, Express.js, Angular, Node.js) single-page web application project written in TypeScript. It is a simple user login/account management app with JWT authentication. You can register a new user account with your email address, name and password. After successful registration, you can log in and view your user data. This app was created for learning purpose, but is might be useful as a starting-point for other projects.
-The API uses:
-- MongoDB (Mongoose) noSQL database
-- node.js (Express) RESTful API
-- Angular 9 (Typescript) SPA
-- Bootstrap 4 style
-- JWT for authentication
+**Author:** Jiya Visariya ([@jiyavisariya09](https://github.com/jiyavisariya09))
 
-If any question, please do not hesitate to contact me.
-## 2. Used versions <a name="used-versions"></a>
-**1. Frameworks**
-- Express.js: 4.17.1
-- Angular: 9.1.4
+A full-stack single-page web application where users register, manage a contact list, send private notes to contacts, and read them in a personal inbox — all secured with JWT authentication.
 
-**2. Runtime:**
-- node.js runtime: 12.16.3
+---
 
-**3. Database:**
-- MongoDB: 4.2.6
-## 3. Used tools <a name="used-tools"></a>
-- Postman for API testing
-- Git Extensions as git gui
-- VSC as text editor
-- Docker for containerization
-- Windows 10 as OS
-## 4. Used packages <a name="used-packages"></a>
-**1. Backend:**
-- express: 4.17.1,
-- mongoose: 5.8.7,
-- bcryptjs: 2.4.3,
-- cors: 2.8.5,
-- jsonwebtoken: 8.5.1,
-- body-parser: 1.19.0,
-- passport: 0.4.1,
-- passport-jwt: 4.0.0
+## Documentation
 
-**2. Frontend (except Angular packages):**
-- @auth0/angular-jwt: 3.0.1,
-- angular2-flash-messages: 3.0.1,
-- bootstrap: 4.4.1,
-- jquery: 3.5.0,
-- popper.js: 1.16.1,
-- rxjs: 6.5.5,
-- tslib: 1.10.0,
-- zone.js: 0.10.2
-## 5. How to run the API <a name="how-to-run-the-api"></a>
-### 5.1. Build and run with Docker <a name="build-and-run-with-docker"></a>
-- download and install Docker and Docker-Compose
-- clone or download the content of the repository
-- open a terminal and navigate to the containing folder
-- write "docker-compose up --build" and press Enter
-### 5.2. Build and run with SDK <a name="build-and-run-with-sdk"></a>
+| File | Who it's for |
+|------|-------------|
+| `README.md` ← you are here | Quick start and API reference |
+| [`SUMMARY.md`](./SUMMARY.md) | Plain-English overview — start here if you're new to the project |
+| [`PROJECT_DOCS.md`](./PROJECT_DOCS.md) | Full technical deep-dive, architecture, design decisions, Viva Q&A |
 
-- download and install node.js, MongoDB
-- clone or download the content of the repository
+---
 
-**MongoDB**
-- check if MongoDB server is running as a service
+## How it works in 60 seconds
 
-**Backend**
-- open a terminal and navigate to the folder "express-server"
-- write "npm install" and press Enter
-- after package installation is finished, write "npm start" in the terminal and press Enter
+1. You open the app → Angular SPA loads in the browser (port 4200)
+2. You register or log in → Express server (port 3000) verifies your password and returns a **JWT token**
+3. Your browser stores the token → every API call sends it in the `Authorization` header
+4. The server validates the token on every protected request using **Passport-JWT**
+5. Data (users, contacts, notes) is stored in **MongoDB** via Mongoose
+6. On logout the token is cleared → protected pages redirect to login
 
-**Frontend**
-- open another terminal and navigate to the folder "angular-client"
-- write "npm install" and press Enter
-- after package installation is finished, write "npm start" in the terminal and press Enter
-### 5.3. Test and stop <a name="test-and-stop"></a>
-- if no error message in the terminal, open your browser (recommended: latest Chrome, Firefox, Safari, Edge Chromium or Chromium) and open: http://localhost:4200
-- first register a user account, then log in and after that you can diplay your user data and also log out
-- after testing go back to the terminals and press "Ctrl+C" to stop the the backend and frontend as well
-## 6. Limitations <a name="limitations"></a>
-### 6.1. Exception/error handling <a name="exception-error-handling"></a>
-This application needs to be extended with exception handling. There are some already known issues which may cause error when it is not used correctly. I only tested the app with correct input values.
-## 7. Some further development possibilities <a name="some-further-development-possibilities"></a>
-- add possibility to modify and delete account
-- Facebook authentication
-- adding roles (admin, user)
-## 8. Resources <a name="resources"></a>
-There are several online source which I used to create this web app.\
-Including but not limited to:
-- Angular:
-	- https://angular.io/docs
-- Tutorialspoint:
-	- https://www.tutorialspoint.com/nodejs/index.htm
-	- https://www.tutorialspoint.com/expressjs/
-	- https://www.tutorialspoint.com/mongodb/index.htm
-	- https://www.tutorialspoint.com/bootstrap4/bootstrap4_layout.htm
-	- https://www.tutorialspoint.com/typescript/index.htm
-	- https://www.tutorialspoint.com/angular7/index.htm
-- Traversy Media:
-	- https://www.youtube.com/watch?v=uONz0lEWft0&list=PLillGF-RfqbZMNtaOXJQiDebNXjVapWPZ
+---
 
-Thank to every hero on Stackoverflow and Github who helped me with their comments! (Not all heroes wear capes.)
+## Quick Start
+
+**Prerequisites:** Node.js, MongoDB running locally, Gmail App Password (for forgot-password emails)
+
+```bash
+# Terminal 1 — Backend
+cd MEANAuth_App/express-server
+npm install
+# Add your Gmail credentials to express-server/.env:
+#   MAIL_USER=you@gmail.com
+#   MAIL_PASS=your16charapppassword
+npm start
+
+# Terminal 2 — Frontend
+cd MEANAuth_App/angular-client
+npm install
+set NODE_OPTIONS=--openssl-legacy-provider   # Windows only (Node 17+)
+npm start
+```
+
+Open http://localhost:4200
+
+---
+
+## Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Angular 9, TypeScript |
+| Backend | Node.js, Express.js 4 |
+| Database | MongoDB via Mongoose |
+| Auth | JWT (passport-jwt) + bcryptjs |
+
+---
+
+## Features
+
+- User registration with 2-step email verification (token sent via Gmail SMTP)
+- Forgot password — real email delivery via Nodemailer + Gmail SMTP; styled HTML email with token; 1-hour expiry
+- Edit profile — update name, email, and password
+- Contacts — search users, add, set nickname, remove (full CRUD); paginated list (10/page); Public Profiles section shows users who made their profile public
+- Notes — compose and send to contacts (up to 5000 characters); filter sent by date range, sort by recipient name / email / date, paginate; view full note in modal
+- Inbox — receive notes, view full note in modal, unread count badge, mark as read; filter by date range, sort by sender name / email / date, paginate
+- Profile — view and edit name, email, password; toggle public/private profile visibility
+- Dashboard — live stats (unread, inbox total, sent total, contacts)
+- Security — helmet headers, rate limiting on auth routes, NoSQL injection sanitization, body size limit, input validation on all mutation endpoints
+
+---
+
+## Project Structure
+
+```
+MEANAuth_App/
+├── angular-client/       # Angular SPA (port 4200)
+│   └── src/app/
+│       ├── _services/    # HTTP services (auth, contacts, notes)
+│       ├── _classes/     # TypeScript data models
+│       └── [component]/  # One folder per page
+├── express-server/       # Express REST API (port 3000)
+│   ├── config/           # DB connection, Passport JWT setup
+│   ├── models/           # Mongoose schemas
+│   └── routes/           # API route handlers
+└── docker-compose.yml    # Requires Docker Desktop
+```
+
+---
+
+## API Endpoints
+
+All protected routes require the header: `Authorization: <JWT token>`
+
+### Users
+
+| Method | Route | Auth | Description |
+|---|---|---|---|
+| POST | /users/register | No | Register new user |
+| POST | /users/authenticate | No | Login, returns JWT |
+| GET | /users/profile | JWT | Get own profile |
+| PUT | /users/profile | JWT | Update name, email, and/or password |
+| POST | /users/forgot-password | No | Request password reset token |
+| GET | /users/public | JWT | Get all public profiles (excluding self) |
+
+### Contacts
+
+| Method | Route | Auth | Description |
+|---|---|---|---|
+| GET | /contacts | JWT | List contacts |
+| GET | /contacts/search?q= | JWT | Search users by username or email |
+| POST | /contacts | JWT | Add contact |
+| PUT | /contacts/:id | JWT | Update nickname |
+| DELETE | /contacts/:id | JWT | Remove contact |
+
+### Notes
+
+| Method | Route | Auth | Description |
+|---|---|---|---|
+| POST | /notes/send | JWT | Send a note |
+| GET | /notes/inbox | JWT | Get received notes |
+| GET | /notes/sent | JWT | Get sent notes |
+| GET | /notes/unread-count | JWT | Get unread count |
+| PUT | /notes/:id/read | JWT | Mark note as read |
+| DELETE | /notes/:id | JWT | Delete a note |
